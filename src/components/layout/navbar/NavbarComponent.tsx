@@ -7,10 +7,8 @@ import { MobileComponent } from "./MobileComponent";
 export const NavbarComponent = () => {
   const pathname = usePathname();
 
-  if (pathname?.startsWith("/dashboard")) {
-    return null;
-  }
-
+  if (pathname.startsWith("/dashboard")) return null
+  else 
   return (
     <section className="border-b bg-background">
       <div className="container mx-auto px-4">

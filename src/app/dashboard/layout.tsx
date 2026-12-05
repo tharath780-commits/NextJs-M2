@@ -62,10 +62,10 @@ type SidebarData = {
 
 const sidebarData: SidebarData = {
   logo: {
-    src: "https://cdn.shadcnblocks.com/shadcnblocks/block/logos/shadcnblocks-logo.svg",
-    alt: "Shadcnblocks",
-    title: "Shadcnblocks",
-    description: "Build your app",
+    src: "/tharath.png",
+    alt: "My Logo",
+    title: "My App",
+    description: "Building a better future",
   },
   navGroups: [
     {

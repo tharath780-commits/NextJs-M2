@@ -14,14 +14,15 @@ import {
 import { navLinks, type NavLink } from "@/lib/nav-link";
 import { SublinkNavbarComponent } from "./SublinkNavbarComponent";
 
+
 export const DesktopComponent = () => {
   return (
     <nav className="hidden grid-cols-[1fr_auto_1fr] items-center py-4 lg:grid">
-      <Link href="/" className="flex items-center gap-2 justify-self-start">
+      <Link href="/dashboard" className="flex items-center gap-2 justify-self-start">
         <Image
-          src="https://cdn.shadcnblocks.com/shadcnblocks/images/logo/shadcnblocks-logo.svg"
+          src="/tharath.png"
           className="max-h-8 w-auto dark:invert"
-          alt="Logo Shadcn"
+          alt="my logo"
           width={140}
           height={32}
           unoptimized
@@ -35,12 +36,16 @@ export const DesktopComponent = () => {
       </NavigationMenu>
 
       <div className="flex items-center gap-2 justify-self-end">
+        <Button size="sm"  variant="outline" onClick={() => (window.location.href = "/search")}>
+          Search
+        </Button>
         <Button variant="outline" size="sm">
           Log in
         </Button>
         <Button size="sm" onClick={() => (window.location.href = "/form/auth/register")}>
           Register
         </Button>
+        
       </div>
     </nav>
   );

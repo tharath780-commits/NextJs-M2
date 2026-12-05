@@ -1,16 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export async function GET(
-  req: NextRequest,
+export async function GET(req: NextRequest,
   {
     params,
   }: {
-    params: Promise<{ proId: string }>;
+    params: Promise<{ id: string }>;
   }
 ) {
-  const { proId } = await params;
+  const { id } = await params;
 
-  const response = await fetch(`${process.env.DUMMY_BASE_URL}/products/${proId}`);
+  const response = await fetch(`${process.env.DUMMY_BASE_URL}/products/${id}`);
 
   if (!response.ok) {
     throw new Error(`API request failed: ${response.status}`);

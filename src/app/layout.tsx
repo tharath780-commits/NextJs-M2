@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
+
 import "./globals.css";
 import { NavbarComponent } from "@/components/layout/navbar/NavbarComponent";
 import { FooterComponent } from "@/components/layout/FooterComponent";
+import type { Metadata } from "next";
 import localFont from "next/font/local";
 
 export const metadata: Metadata = {
   title: "Learn Next.js ",
   description: "Learn Next.js with me",
+  icons: {
+    icon:"/browser.png"
+  },
 };
 
 const googleSans = localFont({
@@ -24,7 +28,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${googleSans.variable} ${googleSans.className} h-full antialiased`}>
-      <body className={`${googleSans.className} min-h-full flex flex-col font-sans`}>
+      <body className={`${googleSans.className} min-h-full font-sans`}>
         <NavbarComponent />
         {children}
         {modal}

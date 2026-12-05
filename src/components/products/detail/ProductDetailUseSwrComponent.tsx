@@ -16,20 +16,13 @@ export default function ProductDetailUseSWRComponent({ proId }: ProductIdType) {
 
   if (error) {
     return (
-      <div className="p-6 text-center text-sm text-destructive">
-        Failed to load product details.
-      </div>
+          <p className="text-sm">Failed to load product details.</p>
     );
   }
 
-  if (isLoading || !data) {
+  if (isLoading) {
     return (
-      <div className="flex min-h-[250px] items-center justify-center p-8">
-        <div className="flex flex-col items-center gap-2 text-muted-foreground">
-          <div className="size-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-          <p className="text-sm">Loading...</p>
-        </div>
-      </div>
+          <p className="text-sm">Loading product details...</p>
     );
   }
 

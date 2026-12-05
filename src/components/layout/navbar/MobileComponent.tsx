@@ -24,9 +24,9 @@ export const MobileComponent = () => {
   return (
     <div className="block lg:hidden py-4">
       <div className="flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/dashboard" className="flex items-center gap-2">
           <Image
-            src="https://cdn.shadcnblocks.com/shadcnblocks/images/logo/shadcnblocks-logo.svg"
+            src="tharath.png"
             className="max-h-8 w-auto dark:invert"
             alt="Logo"
             width={140}
@@ -63,6 +63,9 @@ export const MobileComponent = () => {
                 </Button>
                 <Button className="w-full" onClick={() => (window.location.href = "/auth/register")}>
                   Register
+                </Button>
+                <Button variant="outline" className="w-full" onClick={() => (window.location.href = "/search")}>
+                  Search
                 </Button>
               </div>
             </div>

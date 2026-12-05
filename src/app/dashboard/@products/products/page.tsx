@@ -6,7 +6,7 @@ export default function DashboardProductsPage() {
       <div>
         <h2 className="text-2xl font-bold tracking-tight">Products</h2>
         <p className="text-muted-foreground text-sm">
-          Browse and manage all products.
+          This is the products page. You can manage your products here.
         </p>
       </div>
       <ProductCardListComponent />

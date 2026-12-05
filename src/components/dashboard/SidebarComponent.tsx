@@ -60,10 +60,10 @@ type SidebarData = {
 
 const sidebarData: SidebarData = {
   logo: {
-    src: "https://cdn.shadcnblocks.com/shadcnblocks/block/logos/shadcnblocks-logo.svg",
-    alt: "Shadcnblocks",
-    title: "Shadcnblocks",
-    description: "Build your app",
+    src: "Tharath.png",
+    alt: "My Logo",
+    title: "My App",
+    description: "Building a better future",
   },
   navGroups: [
     {
@@ -104,7 +104,7 @@ const SidebarLogo = ({ logo }: { logo: SidebarData["logo"] }) => {
               />
             </div>
             <div className="flex flex-col gap-0.5 leading-none">
-              <span className="font-medium">{logo.title}</span>
+              <span className="font-small">{logo.title}</span>
               <span className="text-xs text-muted-foreground">
                 {logo.description}
               </span>
@@ -170,7 +170,6 @@ interface SidebarComponentProps {
   className?: string;
   children?: React.ReactNode;
 }
-
 const SidebarComponent = ({ className, children }: SidebarComponentProps) => {
   return (
     <SidebarProvider className={cn(className)}>
@@ -205,4 +204,4 @@ const SidebarComponent = ({ className, children }: SidebarComponentProps) => {
   );
 };
 
-export { SidebarComponent };
+ export  { SidebarComponent };
