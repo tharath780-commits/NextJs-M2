@@ -1,29 +1,67 @@
 "use client";
 
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
+
+interface RegisterRequestType {
+  username: string,
+  phoneNumber: string,
+  address: {
+    addressLine1: string
+    addressLine2: string
+    road: string,
+    linkAddress: string
+  },
+  email: string,
+  password: string,
+  confirmPassword: string,
+  profile: string
+}
 
 export default function RegisterForm() {
     const { register, handleSubmit } = useForm({
         defaultValues: {
-            username: "",
-            phoneNumber: "",
+            username: "Roth",
+            phoneNumber: "09123456789",
             address: {
-                addressLine1: "",
-                addressLine2: "",
-                road: "",
-                linkAddress: "",
+                addressLine1: "123 Main St",
+                addressLine2: " Apt 4B",
+                road: " Main St",
+                linkAddress: " https://www.google.com/maps/place/123+Main+St,+City,+Country",
             },
-            email: "",
-            password: "alewjw93w",
-            confirmPassword: "kahgwpr4289403",
-            profile: "",
+            email: "tharath@gmail.com",
+            password: "12345678",
+            confirmPassword: "12345678",
+            profile: "https://i.pinimg.com/1200x/36/9d/8c/369d8c1a01f21c357fd77dd6538eaea5.jpg",
         },
     });
 
-    const onHandleRegisterForm = (e: any) => {
-        console.log(`=========> OutPut here :`, e)
+  const onHandleRegisterForm = async (e : RegisterRequestType) => {
+    console.log(`=========> OutPut here :`, e);
+    try {
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(e)
+      })
+
+      if (response.ok) {
+        const responseData = await response.json()
+
+        console.log("=== UserRegisterData: ", responseData)
+        
+
+        return responseData;
+        
+      }
+
+    } catch (error) {
+      console.log(error)
     }
+  }
 
     return (
         <div className="w-full max-w-md mx-auto rounded-2xl border border-border/70 bg-card p-6 shadow-xs sm:p-8">
@@ -101,8 +139,10 @@ export default function RegisterForm() {
                         placeholder="••••••••"
                         className="h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                         // get input from username
+                        
                         {...register("password")}
                     />
+                    
                 </div>
 
 
@@ -138,7 +178,7 @@ export default function RegisterForm() {
                     href="/login"
                     className="font-medium text-primary hover:underline"
                 >
-                    Login
+                    Login 
                 </Link>
             </p>
         </div>

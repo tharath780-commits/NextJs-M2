@@ -39,10 +39,10 @@ export const DesktopComponent = () => {
         <Button size="sm"  variant="outline" onClick={() => (window.location.href = "/search")}>
           Search
         </Button>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" onClick={() => (window.location.href = "/login")}>
           Log in
         </Button>
-        <Button size="sm" onClick={() => (window.location.href = "/form/auth/register")}>
+        <Button size="sm" onClick={() => (window.location.href = "/register")}>
           Register
         </Button>
         
