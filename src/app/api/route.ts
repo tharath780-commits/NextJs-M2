@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export function GET(req: NextRequest) {
-  const cookies = req.cookies.get("tharath-secert");
+  const cookie = req.cookies.get("tharath-prime");
 
   const person = {
     name: "tharath",

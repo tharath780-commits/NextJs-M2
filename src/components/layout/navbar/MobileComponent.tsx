@@ -26,7 +26,7 @@ export const MobileComponent = () => {
       <div className="flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2">
           <Image
-            src="tharath.png"
+            src="/tharath.png"
             className="max-h-8 w-auto dark:invert"
             alt="Logo"
             width={140}
@@ -43,7 +43,7 @@ export const MobileComponent = () => {
               <SheetTitle>
                 <Link href="/" className="flex items-center gap-2">
                   <Image
-                    src="https://cdn.shadcnblocks.com/shadcnblocks/images/logo/shadcnblocks-logo.svg"
+                    src="/tharath.png"
                     className="max-h-8 w-auto dark:invert"
                     alt="Logo"
                     width={140}
@@ -58,10 +58,10 @@ export const MobileComponent = () => {
                 {navLinks.map((item) => renderMobileMenuItem(item))}
               </Accordion>
               <div className="flex flex-col gap-2 pt-4 border-t">
-                <Button variant="outline" className="w-full">
+                <Button variant="outline" className="w-full" onClick={() => (window.location.href = "/login")}>
                   Log in
                 </Button>
-                <Button className="w-full" onClick={() => (window.location.href = "/auth/register")}>
+                <Button className="w-full" onClick={() => (window.location.href = "/register")}>
                   Register
                 </Button>
                 <Button variant="outline" className="w-full" onClick={() => (window.location.href = "/search")}>
