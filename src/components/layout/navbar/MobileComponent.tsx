@@ -26,7 +26,7 @@ export const MobileComponent = () => {
       <div className="flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2">
           <Image
-            src="/tharath.png"
+            src="tharath.png"
             className="max-h-8 w-auto dark:invert"
             alt="Logo"
             width={140}
@@ -43,7 +43,7 @@ export const MobileComponent = () => {
               <SheetTitle>
                 <Link href="/" className="flex items-center gap-2">
                   <Image
-                    src="/tharath.png"
+                    src="tharath.png"
                     className="max-h-8 w-auto dark:invert"
                     alt="Logo"
                     width={140}
